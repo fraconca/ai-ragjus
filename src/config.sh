@@ -48,6 +48,60 @@ carregar_configuracoes() {
     export PASTA_ALVO CACHE_DIR OLLAMA_URL MODELO_IA MODELO_EMBEDDING MAX_FILE_SIZE_MB CHUNK_SIZE CHUNK_OVERLAP TEMPERATURA
 }
 
+# Valida as configurações carregadas. Com o segundo argumento igual a 1,
+# exige Ollama em localhost, que é o regime air-gapped do produto.
+# Sem esse argumento, uma URL fora de localhost vira aviso, não erro,
+# para não quebrar quem roda o Ollama em outra máquina da rede local.
+validar_configuracoes() {
+    local estrito_localhost="${1:-0}"
+    local erros=0
+
+    _erro_config() {
+        echo "Erro de configuração: $1" >&2
+        erros=$((erros + 1))
+    }
+
+    [ -n "${PASTA_ALVO:-}" ] || _erro_config "PASTA_ALVO está vazio"
+    [ -n "${CACHE_DIR:-}" ] || _erro_config "CACHE_DIR está vazio"
+    [ -n "${MODELO_IA:-}" ] || _erro_config "MODELO_IA está vazio"
+    [ -n "${MODELO_EMBEDDING:-}" ] || _erro_config "MODELO_EMBEDDING está vazio"
+
+    if ! [[ "${OLLAMA_URL:-}" =~ ^https?://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?(/.*)?$ ]]; then
+        if [ "$estrito_localhost" = "1" ]; then
+            _erro_config "OLLAMA_URL fora de localhost: ${OLLAMA_URL:-<vazio>}"
+        else
+            echo "Aviso: OLLAMA_URL fora de localhost (${OLLAMA_URL:-<vazio>}). Isso sai do regime air-gapped." >&2
+        fi
+    fi
+
+    local chave valor
+    for chave in MAX_FILE_SIZE_MB CHUNK_SIZE CHUNK_OVERLAP; do
+        valor="${!chave:-}"
+        if ! [[ "$valor" =~ ^[0-9]+$ ]]; then
+            _erro_config "$chave deve ser um inteiro maior ou igual a zero, atual: ${valor:-<vazio>}"
+        fi
+    done
+
+    if [[ "${MAX_FILE_SIZE_MB:-}" =~ ^[0-9]+$ ]] && [ "$MAX_FILE_SIZE_MB" -eq 0 ]; then
+        _erro_config "MAX_FILE_SIZE_MB deve ser maior que zero"
+    fi
+    if [[ "${CHUNK_SIZE:-}" =~ ^[0-9]+$ ]] && [ "$CHUNK_SIZE" -eq 0 ]; then
+        _erro_config "CHUNK_SIZE deve ser maior que zero"
+    fi
+    if [[ "${CHUNK_SIZE:-}" =~ ^[0-9]+$ ]] && [[ "${CHUNK_OVERLAP:-}" =~ ^[0-9]+$ ]] \
+        && [ "$CHUNK_OVERLAP" -ge "$CHUNK_SIZE" ]; then
+        _erro_config "CHUNK_OVERLAP ($CHUNK_OVERLAP) deve ser menor que CHUNK_SIZE ($CHUNK_SIZE)"
+    fi
+
+    if ! [[ "${TEMPERATURA:-}" =~ ^[0-9]+([.][0-9]+)?$ ]] \
+        || ! awk -v t="${TEMPERATURA:-}" 'BEGIN { exit !(t >= 0 && t <= 1) }'; then
+        _erro_config "TEMPERATURA deve estar entre 0 e 1, atual: ${TEMPERATURA:-<vazio>}"
+    fi
+
+    unset -f _erro_config
+    [ "$erros" -eq 0 ]
+}
+
 # Atualiza uma chave de configuração no config.conf
 atualizar_configuracao() {
     local chave="$1"
