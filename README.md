@@ -105,3 +105,21 @@ A aplicação foi desenvolvida sob a filosofia de privacidade estrita.
 * Não são feitas chamadas de API externas após a fase de setup.
 * Toda a indexação matemática e inferência lógica de linguagem ocorre em sua máquina local.
 * Ideal para ambientes restritos e conformidade com a LGPD e o segredo de justiça.
+
+---
+
+## 🧪 Desenvolvimento e checagens
+
+Sem rede e sem Ollama rodando, dá para validar a instalação e o código:
+
+```bash
+./jus.sh --help     # ajuda da CLI, sem abrir o menu
+./jus.sh --check    # valida o config.conf e sai
+bash tests/check.sh # sintaxe shell, ShellCheck (se instalado),
+                    # smoke test da ajuda e validação do config.conf.example
+```
+
+O `tests/check.sh` também garante que o `config.conf.example` continua
+apontando para o Ollama em `localhost`, coerente com a proposta air-gapped.
+Com `REQUIRE_SHELLCHECK=1`, a ausência do ShellCheck vira erro em vez de aviso,
+que é o modo recomendado para CI.

@@ -20,3 +20,6 @@ node_modules/\n.env\n.DS_Store
 .cache_vetorial/rag_store.db
 *.db
 /.cache_vetorial
+
+# Configuração local gerada pelo setup, nunca versionar
+config.conf
