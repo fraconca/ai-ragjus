@@ -15,3 +15,9 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
   entre 0 e 1 e aviso quando o Ollama sai de `localhost`.
 - `tests/check.sh` com sintaxe de todos os scripts shell, ShellCheck quando
   disponível, smoke test da CLI e validação do `config.conf.example`.
+
+### Removido
+
+- `config.conf` e `.cache_vetorial/rag_store.db` do versionamento. São estado
+  local gerado pelo setup e pela indexação, recriados na máquina de cada
+  usuário a partir do `config.conf.example` e dos documentos dele.
