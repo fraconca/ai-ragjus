@@ -10,6 +10,33 @@ set -eo pipefail
 # 1. Obter o diretório absoluto do script para importações resilientes
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+exibir_ajuda() {
+    cat <<'AJUDA'
+AI-RAGJus — RAG jurídico 100% offline, direto no terminal.
+
+Uso:
+  ./jus.sh            Abre o menu interativo (padrão)
+  ./jus.sh --check    Valida a configuração e sai, sem abrir o menu
+  ./jus.sh --help     Mostra esta ajuda e sai
+
+Configuração:
+  config.conf         Modelo local, pasta de documentos, chunk e limites.
+                      Copie de config.conf.example se ainda não existir.
+
+Privacidade:
+  Indexação e inferência rodam na sua máquina, via Ollama local.
+  Nenhum documento sai do computador após a fase de setup.
+AJUDA
+}
+
+# Ajuda não depende de módulos nem de configuração válida.
+case "${1:-}" in
+    -h|--help)
+        exibir_ajuda
+        exit 0
+        ;;
+esac
+
 # 2. Importação de Módulos
 modulos=("config.sh" "ui.sh" "ai.sh" "ingest.sh" "vector.sh")
 for modulo in "${modulos[@]}"; do
@@ -277,5 +304,26 @@ menu_configuracoes_avancadas() {
     done
 }
 
-# Inicializa o loop do menu principal
-menu_principal
+# Entrada da CLI: menu interativo por padrão, modos não interativos por flag.
+case "${1:-}" in
+    "")
+        menu_principal
+        ;;
+    --check)
+        if validar_configuracoes; then
+            echo "Configuração válida."
+            echo "Modelo de IA: $MODELO_IA"
+            echo "Modelo de embedding: $MODELO_EMBEDDING"
+            echo "Ollama: $OLLAMA_URL"
+            echo "Documentos: $PASTA_ALVO"
+            echo "Chunk: $CHUNK_SIZE caracteres, sobreposição de $CHUNK_OVERLAP"
+            exit 0
+        fi
+        exit 1
+        ;;
+    *)
+        echo "Opção desconhecida: $1" >&2
+        exibir_ajuda >&2
+        exit 2
+        ;;
+esac
