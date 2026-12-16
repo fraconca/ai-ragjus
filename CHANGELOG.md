@@ -15,6 +15,11 @@ e o versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
   entre 0 e 1 e aviso quando o Ollama sai de `localhost`.
 - `tests/check.sh` com sintaxe de todos os scripts shell, ShellCheck quando
   disponível, smoke test da CLI e validação do `config.conf.example`.
+- Avaliação de recuperação em `eval/`: 6 documentos sintéticos e 8 perguntas
+  com gabarito, medindo hit@1, hit@3 e MRR da busca vetorial. O modo padrão
+  é offline e determinístico, com vetores fixture, e roda dentro do
+  `tests/check.sh`. Com `--ollama`, os embeddings vêm do modelo configurado,
+  num banco temporário, sem tocar no acervo real.
 
 ### Removido
 

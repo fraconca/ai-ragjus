@@ -123,3 +123,22 @@ O `tests/check.sh` também garante que o `config.conf.example` continua
 apontando para o Ollama em `localhost`, coerente com a proposta air-gapped.
 Com `REQUIRE_SHELLCHECK=1`, a ausência do ShellCheck vira erro em vez de aviso,
 que é o modo recomendado para CI.
+
+### Avaliação de recuperação
+
+A pasta `eval/` traz 6 documentos sintéticos e 8 perguntas com gabarito
+para medir se a busca vetorial devolve o documento certo:
+
+```bash
+bash eval/avaliar.sh           # offline e determinístico, sem Ollama
+bash eval/avaliar.sh --ollama  # embeddings reais do modelo configurado
+```
+
+O relatório mostra a posição e o score do documento esperado em cada
+pergunta, mais hit@1, hit@3 e MRR no resumo. O modo offline usa vetores
+fixture conhecidos e exercita o SQLite, a similaridade de cosseno e o
+ranking, então ele roda no `tests/check.sh` e serve para CI. Ele não mede
+a qualidade do modelo de embedding. Para isso, o modo `--ollama` gera os
+embeddings com o modelo do `config.conf` num banco temporário, sem tocar
+no acervo nem no cache reais. Com `--minimo-hit1`, dá para exigir um piso
+de acerto e fazer o comando sair com código 1 abaixo dele.
