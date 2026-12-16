@@ -14,7 +14,7 @@ falha() {
     falhas=$((falhas + 1))
 }
 
-scripts=(jus.sh setup.sh src/ai.sh src/config.sh src/ingest.sh src/ui.sh src/vector.sh modules/models.sh tests/check.sh)
+scripts=(jus.sh setup.sh src/ai.sh src/config.sh src/ingest.sh src/ui.sh src/vector.sh modules/models.sh tests/check.sh eval/avaliar.sh)
 
 for script in "${scripts[@]}"; do
     if bash -n "$script"; then
@@ -81,6 +81,15 @@ if (
     falha "configuração quebrada deveria ser rejeitada"
 else
     ok "configuração quebrada é rejeitada"
+fi
+
+# Avaliação de recuperação offline: vetores fixture determinísticos medem
+# hit@1, hit@3 e MRR do ranking vetorial sem rede e sem Ollama. Se uma
+# mudança na busca quebrar o ranking, esta checagem falha.
+if bash eval/avaliar.sh >/dev/null 2>&1; then
+    ok "avaliação de recuperação offline (eval/avaliar.sh)"
+else
+    falha "avaliação de recuperação offline abaixo do mínimo de hit@1"
 fi
 
 if [ "$falhas" -eq 0 ]; then

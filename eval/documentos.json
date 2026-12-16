@@ -1,0 +1,80 @@
+[
+  {
+    "caminho": "eval/prazos-processuais.txt",
+    "id": "prazos-processuais",
+    "texto": "Os prazos processuais contam, em regra, apenas os dias úteis. A contagem exclui o dia do começo e inclui o dia do vencimento. Se o vencimento cair em dia sem expediente forense, o prazo se prorroga para o primeiro dia útil seguinte. Perder um prazo pode gerar preclusão, ou seja, a perda da faculdade de praticar o ato processual.",
+    "vetor_fixture": [
+      1,
+      0.1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "caminho": "eval/responsabilidade-civil.txt",
+    "id": "responsabilidade-civil",
+    "texto": "A responsabilidade civil obriga quem causa dano a outra pessoa a reparar o prejuízo. Em regra, é preciso demonstrar a conduta, o dano e o nexo de causalidade entre os dois. A indenização pode alcançar danos materiais, como despesas e lucros cessantes, e danos morais, quando há lesão a direitos da personalidade.",
+    "vetor_fixture": [
+      0.1,
+      1,
+      0.1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "caminho": "eval/direito-do-consumidor.txt",
+    "id": "direito-do-consumidor",
+    "texto": "Nas relações de consumo, o fornecedor responde pela qualidade e pela segurança dos produtos e serviços que coloca no mercado. O consumidor pode exigir a troca, o reparo ou a devolução do valor pago quando o produto apresenta vício. Cláusulas contratuais abusivas podem ser declaradas nulas, e a informação clara sobre preço e riscos é um direito básico.",
+    "vetor_fixture": [
+      0,
+      0.1,
+      1,
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "caminho": "eval/contratos.txt",
+    "id": "contratos",
+    "texto": "Um contrato nasce do acordo de vontades entre as partes e, em regra, deve ser cumprido como foi pactuado. A boa-fé objetiva orienta a interpretação e a execução das obrigações. O descumprimento pode gerar rescisão, cobrança de multa prevista em cláusula penal e indenização pelas perdas comprovadas.",
+    "vetor_fixture": [
+      0,
+      0,
+      0.1,
+      1,
+      0.1,
+      0
+    ]
+  },
+  {
+    "caminho": "eval/direito-tributario.txt",
+    "id": "direito-tributario",
+    "texto": "O tributo é uma prestação pecuniária compulsória instituída por lei e cobrada pelo poder público. Impostos, taxas e contribuições têm fatos geradores e bases de cálculo próprios. O contribuinte pode impugnar um lançamento que considere indevido e, em alguns casos, pedir a restituição de valores pagos a maior.",
+    "vetor_fixture": [
+      0,
+      0,
+      0,
+      0.1,
+      1,
+      0.1
+    ]
+  },
+  {
+    "caminho": "eval/direito-do-trabalho.txt",
+    "id": "direito-do-trabalho",
+    "texto": "A relação de emprego pressupõe trabalho pessoal, habitual, subordinado e remunerado. O empregado tem direitos como férias remuneradas, décimo terceiro salário e depósitos do fundo de garantia. Horas extras além da jornada contratada devem ser pagas com o adicional previsto em lei ou em norma coletiva.",
+    "vetor_fixture": [
+      0.1,
+      0,
+      0,
+      0,
+      0.1,
+      1
+    ]
+  }
+]

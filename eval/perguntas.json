@@ -1,0 +1,98 @@
+[
+  {
+    "documento_esperado": "eval/prazos-processuais.txt",
+    "pergunta": "Como se contam os prazos processuais e o que acontece se o vencimento cair em dia sem expediente?",
+    "vetor_fixture": [
+      0.95,
+      0.2,
+      0.05,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "documento_esperado": "eval/responsabilidade-civil.txt",
+    "pergunta": "O que é preciso demonstrar para que alguém seja obrigado a indenizar um dano?",
+    "vetor_fixture": [
+      0.15,
+      0.95,
+      0.2,
+      0.05,
+      0,
+      0
+    ]
+  },
+  {
+    "documento_esperado": "eval/direito-do-consumidor.txt",
+    "pergunta": "Comprei um produto com defeito. Posso exigir troca, reparo ou devolução do valor?",
+    "vetor_fixture": [
+      0,
+      0.2,
+      0.95,
+      0.15,
+      0,
+      0
+    ]
+  },
+  {
+    "documento_esperado": "eval/contratos.txt",
+    "pergunta": "O que acontece quando uma das partes descumpre o que foi pactuado em contrato?",
+    "vetor_fixture": [
+      0,
+      0.05,
+      0.2,
+      0.95,
+      0.15,
+      0
+    ]
+  },
+  {
+    "documento_esperado": "eval/direito-tributario.txt",
+    "pergunta": "O que caracteriza um tributo e o contribuinte pode contestar um lançamento indevido?",
+    "vetor_fixture": [
+      0,
+      0,
+      0.05,
+      0.2,
+      0.95,
+      0.15
+    ]
+  },
+  {
+    "documento_esperado": "eval/direito-do-trabalho.txt",
+    "pergunta": "Quais direitos o empregado tem além do salário, como férias e fundo de garantia?",
+    "vetor_fixture": [
+      0.15,
+      0,
+      0,
+      0.05,
+      0.2,
+      0.95
+    ]
+  },
+  {
+    "documento_esperado": "eval/prazos-processuais.txt",
+    "pergunta": "Perder um prazo no processo pode fazer a parte perder o direito de praticar o ato?",
+    "vetor_fixture": [
+      0.9,
+      0.3,
+      0,
+      0.1,
+      0,
+      0
+    ]
+  },
+  {
+    "documento_esperado": "eval/direito-do-consumidor.txt",
+    "pergunta": "Cláusulas abusivas em contrato de consumo podem ser anuladas?",
+    "vetor_fixture": [
+      0.05,
+      0.25,
+      0.9,
+      0.3,
+      0,
+      0
+    ]
+  }
+]
